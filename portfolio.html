@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Felix+Titling&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2d2d2d 100%);
+            color: #d0d0d0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0a0a0a 0%, #1f1f1f 50%, #2a2a2a 100%);
+            padding: 40px 20px;
+            border-bottom: 3px solid #707070;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        header img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #707070;
+            box-shadow: 0 0 30px rgba(112, 112, 112, 0.4);
+            position: absolute;
+            left: 20px;
+        }
+
+        .header-content {
+            text-align: center;
+            flex: 1;
+        }
+
+        header h1 {
+            color: #d0d0d0;
+            font-size: 2.8em;
+            font-family: 'Felix Titling', sans-serif;
+            text-shadow: 0 0 20px rgba(112, 112, 112, 0.5);
+            letter-spacing: 3px;
+        }
+
+        header p {
+            color: #999999;
+            font-size: 1.1em;
+            margin-top: 8px;
+        }
+
+        nav {
+            background: linear-gradient(90deg, #1a1a2e 0%, #252545 50%, #1a1a2e 100%);
+            padding: 15px 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #404050;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            animation: fadeInNav 0.5s ease;
+        }
+
+        @keyframes fadeInNav {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        nav a {
+            color: #c0c0c0;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #707070;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        nav a:nth-child(1) { animation-delay: 0.05s; }
+        nav a:nth-child(2) { animation-delay: 0.15s; }
+        nav a:nth-child(3) { animation-delay: 0.25s; }
+        nav a:nth-child(4) { animation-delay: 0.35s; }
+        nav a:nth-child(5) { animation-delay: 0.45s; }
+
+        nav a:hover {
+            color: #ffffff;
+            border-color: #999999;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(112, 112, 112, 0.3);
+        }
+
+        nav a:focus-visible {
+            outline: none;
+            animation: slideDownButton 0.8s ease-out;
+        }
+
+        @keyframes slideDownButton {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(12px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .loading-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: #d0d0d0;
+            font-family: 'Felix Titling', sans-serif;
+            letter-spacing: 3px;
+            animation: pulse-text 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .snap-effect {
+            animation: snapDisintegrate 1.5s ease-in forwards;
+        }
+
+        @keyframes snapDisintegrate {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                filter: brightness(1.5) contrast(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.1);
+                filter: brightness(0) contrast(0);
+            }
+        }
+
+        .content-fade-in {
+            animation: contentFadeIn 1s ease-out forwards;
+        }
+
+        @keyframes contentFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 50%, #1f1f1f 100%);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid #707070;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s;
+        }
+
+        section:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            transform: translateY(-5px);
+            border-left-color: #999999;
+        }
+
+        h2 {
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #707070;
+            padding-bottom: 12px;
+            font-size: 1.8em;
+            font-family: 'Felix Titling', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            color: #e0e0e0;
+            font-family: 'Felix Titling', sans-serif;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        p {
+            margin: 12px 0;
+            line-height: 1.7;
+            color: #c0c0c0;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #707070;
+            color: #d0d0d0;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.4s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            position: relative;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tag:hover {
+            background: linear-gradient(135deg, #707070 0%, #999999 100%);
+            color: #0a0a0a;
+            transform: scale(1.12);
+            box-shadow: 0 15px 40px rgba(112, 112, 112, 0.5);
+        }
+
+        .tag-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tag-description {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            font-size: 0.85em;
+            font-weight: normal;
+            color: #e0e0e0;
+            line-height: 1.5;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .tag:hover .tag-title {
+            opacity: 0;
+        }
+
+        .tag:hover .tag-description {
+            opacity: 1;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #252525 0%, #1f1f1f 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #707070;
+            border-radius: 6px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s;
+        }
+
+        .item:hover {
+            border-left-color: #999999;
+            transform: translateX(8px) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(112, 112, 112, 0.3);
+        }
+
+        .item h3 {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            margin-top: 0;
+        }
+
+        .item p {
+            color: #a8a8a8;
+            margin: 5px 0;
+        }
+
+        .history-item {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+            padding: 20px;
+            border-left: 5px solid #707070;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s;
+            margin-bottom: 20px;
+        }
+
+        .history-item:hover {
+            transform: translateX(6px) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(112, 112, 112, 0.3);
+            border-left-color: #999999;
+        }
+
+        .history-item h3 {
+            color: #e0e0e0;
+            margin-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+
+        .history-item .level {
+            color: #999999;
+            font-weight: bold;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .history-item p {
+            color: #b0b0b0;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #707070;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+
+        .map-container:hover {
+            box-shadow: 0 15px 45px rgba(112, 112, 112, 0.4);
+            border-color: #999999;
+            transform: translateY(-3px);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            display: block;
+            border: none;
+        }
+
+        a {
+            color: #b0b0b0;
+            transition: all 0.3s;
+            border: 1px solid #707070;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ffffff;
+            border-color: #999999;
+            box-shadow: 0 0 15px rgba(176, 176, 176, 0.3);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            padding: 20px;
+            text-align: center;
+            color: #707070;
+            border-top: 3px solid #707070;
+        }
+
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #1a1a1a, #2d2d2d);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #707070, #999999);
+            border-radius: 8px;
+            border: 2px solid #262626;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #999999, #b0b0b0);
+        }
+
+        * {
+            scrollbar-color: #707070 #262626;
+            scrollbar-width: thin;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="loading-screen" id="loadingScreen">
+        <video class="loading-video" autoplay muted loop playsinline>
+            <source src="fondodecarga.mp4" type="video/mp4">
+        </video>
+        <div class="loading-overlay">CARGANDO...</div>
+    </div>
+    
+    <div class="content" id="mainContent" style="opacity: 0;">
+    <header>
+        <img src="studio.png" alt="Mi imagen">
+        <div class="header-content">
+            <h1>Mi Portafolio</h1>
+            <p>como programador</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#about">Acerca de</a>
+        <a href="#history">Historia</a>
+        <a href="#skills">Habilidades</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#contact">Contacto</a>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>Acerca de Mí</h2>
+            <p>Soy un programador especializado en el desarrollo web y su diseño como tambien en el uso de componentes electricos esto permitendome hacer facil mente cosas com robots o usar sensores</p>
+            <p>Mi objetivo es crecer como profesional, aprendiendo nuevas tecnologías y mejorando mis habilidades constantemente.</p>
+        </section>
+
+        <section id="history">
+            <h2>Mi Historia Educativa</h2>
+            <div class="history-item">
+                <h3>Academia de Programación Koodland</h3>
+                <p class="level">Nivel: Muy Alto</p>
+                <p>Completé mi formación en la Academia de Programación Koodland, donde adquirí conocimientos avanzados en programación y desarrollo de software. Este programa me permitió dominar conceptos complejos y técnicas profesionales.</p>
+            </div>
+            <div class="history-item">
+                <h3>Monterrosales Home School</h3>
+                <p class="level">Refuerzo y Consolidación</p>
+                <p>En Monterrosales Home School reforcé mis bases académicas y complementé mi educación con una formación integral, consolidando mis habilidades técnicas y personales.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Mis Habilidades</h2>
+            <div class="skills">
+                <div class="tag">
+                    <span class="tag-title">HTML</span>
+                    <div class="tag-description">Lenguaje de marcado para crear la estructura de páginas web.</div>
+                </div>
+                <div class="tag">
+                    <span class="tag-title">CSS</span>
+                    <div class="tag-description">Lenguaje para diseñar y dar estilos visuales a las páginas web.</div>
+                </div>
+                <div class="tag">
+                    <span class="tag-title">Python</span>
+                    <div class="tag-description">Lenguaje de programación versátil para desarrollo backend y automatización.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Mis Proyectos</h2>
+  
+            <div class="item">
+                <h3>Sitio Web Responsivo</h3>
+                <p>Juego hecho con conseptos avanzados de HTML , JS Y CSS ; este siendo unos de mis proyectos más avanzados . <a href="SNAKE REFLECTIONS - copia - copia.html" target="_blank"><strong>Clik para ver</strong></a></p>
+            </div>
+            <div class="item">
+                <h3>Pagina de Noticias</h3>
+                <p>uno de mis proyectos al aprender a programar paginas. Diseño oscuro y moderno. <a href="sgs.html" target="_blank"><strong>Clik para ver</strong></a></p>
+            </div>
+            <div class="item">
+                <h3>Web cien años de seriedad</h3>
+                <p>Fue una de lasprimeras paginas en usar animaciones algo de creatividad y escritura. <a href="cien años de seriedad.html" target="_blank"><strong>Clik para ver</strong></a></p>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contacto</h2>
+            <p><strong>Correo:</strong> <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=nokia233012@gmail.com&su=Mensaje%20desde%20mi%20portafolio&body=Hola,%20escribo%20desde%20tu%20portafolio..." target="_blank">nokia233012@gmail.com</a></p>
+            <p><strong>Teléfono:</strong> <a href="https://api.whatsapp.com/send?phone=573108590666" target="_blank">+57 310 8590666</a></p>
+            <p><strong>Ubicación:</strong> Florencia, Caqueta Colombia</p>
+            
+            <h3>Ubicación en el Mapa</h3>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1256.21640666746!2d-75.61663662583443!3d1.612400615111808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e244e08e70c6b5f%3A0x3740d65b32678e05!2sTorres%20de%20andalucia!5e0!3m2!1ses-419!2sco!4v1768525627805!5m2!1ses-419!2sco" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© Mi Portafolio todos los derechos reservados 2026</p>
+    </footer>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            setTimeout(function() {
+                // Crear partículas de polvo más realistas
+                const particleCount = 80;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    const size = Math.random() * 15 + 5;
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    
+                    particle.style.position = 'fixed';
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.background = `rgba(150, 150, 150, ${Math.random() * 0.8})`;
+                    particle.style.borderRadius = '50%';
+                    particle.style.left = x + '%';
+                    particle.style.top = y + '%';
+                    particle.style.zIndex = '10000';
+                    particle.style.filter = 'blur(1px)';
+                    particle.style.pointerEvents = 'none';
+                    
+                    const duration = 1.2 + Math.random() * 0.8;
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 150 + Math.random() * 150;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    particle.style.animation = `dustFade ${duration}s ease-out forwards`;
+                    particle.style.setProperty('--tx', tx + 'px');
+                    particle.style.setProperty('--ty', ty + 'px');
+                    
+                    loadingScreen.appendChild(particle);
+                }
+                
+                loadingScreen.classList.add('snap-effect');
+                mainContent.classList.add('content-fade-in');
+                
+                setTimeout(function() {
+                    loadingScreen.style.display = 'none';
+                    mainContent.style.opacity = '1';
+                }, 1500);
+            }, 2000);
+        });
+    </script>
+
+    <style>
+        @keyframes dustFade {
+            0% {
+                opacity: 0.8;
+                transform: translate(0, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty));
+            }
+        }
+    </style>
+
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Reflections - Donaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #222222 50%, #454545 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #151515 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #languageSelector {
+            background: rgb(232, 228, 228);
+            border: 1px solid white;
+            color: rgb(0, 0, 0);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        #languageSelector:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .description {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+        }
+
+        .donate-section {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #000000;
+        }
+
+        .donate-section h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .donate-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .donate-option {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .donate-option:hover {
+            border-color: #000000;
+            box-shadow: 0 5px 15px rgba(45, 90, 61, 0.2);
+        }
+
+        .donate-option strong {
+            color: #000000;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .contact-info {
+            background: #000000;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .contact-info h4 {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .phone-number {
+            font-size: 1.3em;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            word-break: break-all;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .phone-number:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .header-controls {
+                position: static;
+                margin-bottom: 20px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-header {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-controls">
+        <select id="languageSelector" onchange="changeLanguage()">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+        </select>
+        <a href="SNAKE REFLECTIONS.html">
+        <button class="btn-header" onclick="goBack()">← Regresar</button>
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🐍 SNAKE REFLECTIONS</h1>
+            <p id="subtitle">Apoya nuestro juego</p>
+        </div>
+
+        <div class="content">
+            <div class="description" id="description">
+                ¡Hola! Somos los creadores de <strong>Snake Reflections</strong>, un juego único y emocionante. Tu apoyo ayuda a continuar desarrollando y mejorando este proyecto. Cada donación es importante y nos motiva a seguir adelante.
+            </div>
+
+            <div class="donate-section">
+                <h3 id="donate-title">Cómo Donar</h3>
+
+                <div class="donate-options">
+                    <div class="donate-option">
+                        <strong id="option1-title">Colombia 🇨🇴</strong>
+                        <span id="option1-desc">Usa Nequi directamente</span>
+                    </div>
+                    <div class="donate-option">
+                        <strong id="option2-title">Otros Países 🌍</strong>
+                        <span id="option2-desc">Transfiere por tus medios a Nequi</span>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h4 id="contact-title">Número Nequi para Donaciones</h4>
+                    <div class="phone-number" onclick="copyToClipboard('+57 310 8590666')">
+                        📱 +57 310 8590666
+                    </div>
+                    <p id="copy-hint" style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Haz clic para copiar</p>
+                </div>
+            </div>
+
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center;">
+                <p id="gratitude">¡Gracias por tu apoyo! 💚</p>
+            </div>
+        </div>
+
+        <div class="footer" id="footer">
+            © 2025 Snake Reflections. Todos los derechos reservados.
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+
+        const translations = {
+            es: {
+                subtitle: "Apoya nuestro juego",
+                description: "¡Hola! Somos los creadores de <strong>Snake Reflections</strong>, un juego único y emocionante. Tu apoyo ayuda a continuar desarrollando y mejorando este proyecto. Cada donación es importante y nos motiva a seguir adelante.",
+                donateTitle: "Cómo Donar",
+                option1Title: "Colombia 🇨🇴",
+                option1Desc: "Usa Nequi directamente",
+                option2Title: "Otros Países 🌍",
+                option2Desc: "Transfiere por tus medios a Nequi",
+                contactTitle: "Número Nequi para Donaciones",
+                copyHint: "Haz clic para copiar",
+                gratitude: "¡Gracias por tu apoyo! 💚",
+                footer: "© 2025 Snake Reflections. Todos los derechos reservados."
+            },
+            en: {
+                subtitle: "Support our game",
+                description: "Hello! We are the creators of <strong>Snake Reflections</strong>, a unique and exciting game. Your support helps us continue developing and improving this project. Every donation is important and motivates us to keep going.",
+                donateTitle: "How to Donate",
+                option1Title: "Colombia 🇨🇴",
+                option1Desc: "Use Nequi directly",
+                option2Title: "Other Countries 🌍",
+                option2Desc: "Transfer via Nequi through your preferred method",
+                contactTitle: "Nequi Number for Donations",
+                copyHint: "Click to copy",
+                gratitude: "Thank you for your support! 💚",
+                footer: "© 2025 Snake Reflections. All rights reserved."
+            },
+            pt: {
+                subtitle: "Apoie nosso jogo",
+                description: "Olá! Somos os criadores do <strong>Snake Reflections</strong>, um jogo único e emocionante. Seu apoio nos ajuda a continuar desenvolvendo e melhorando este projeto. Cada doação é importante e nos motiva a continuar.",
+                donateTitle: "Como Doar",
+                option1Title: "Colômbia 🇨🇴",
+                option1Desc: "Use Nequi diretamente",
+                option2Title: "Outros Países 🌍",
+                option2Desc: "Transfira via Nequi pelos seus meios",
+                contactTitle: "Número Nequi para Doações",
+                copyHint: "Clique para copiar",
+                gratitude: "Obrigado pelo seu apoio! 💚",
+                footer: "© 2025 Snake Reflections. Todos os direitos reservados."
+            },
+            it: {
+                subtitle: "Supporta il nostro gioco",
+                description: "Ciao! Siamo i creatori di <strong>Snake Reflections</strong>, un gioco unico e emozionante. Il tuo supporto ci aiuta a continuare a sviluppare e migliorare questo progetto. Ogni donazione è importante e ci motiva a continuare.",
+                donateTitle: "Come Donare",
+                option1Title: "Colombia 🇨🇴",
+                option1Desc: "Usa Nequi direttamente",
+                option2Title: "Altri Paesi 🌍",
+                option2Desc: "Trasferisci via Nequi attraverso i tuoi mezzi",
+                contactTitle: "Numero Nequi per Donazioni",
+                copyHint: "Clicca per copiare",
+                gratitude: "Grazie per il tuo supporto! 💚",
+                footer: "© 2025 Snake Reflections. Tutti i diritti riservati."
+            },
+            fr: {
+                subtitle: "Soutenez notre jeu",
+                description: "Salut! Nous sommes les créateurs de <strong>Snake Reflections</strong>, un jeu unique et excitant. Votre soutien nous aide à continuer à développer et améliorer ce projet. Chaque don est important et nous motive à continuer.",
+                donateTitle: "Comment Faire un Don",
+                option1Title: "Colombie 🇨🇴",
+                option1Desc: "Utilisez Nequi directement",
+                option2Title: "Autres Pays 🌍",
+                option2Desc: "Transférez via Nequi par vos moyens",
+                contactTitle: "Numéro Nequi pour les Dons",
+                copyHint: "Cliquez pour copier",
+                gratitude: "Merci pour votre soutien! 💚",
+                footer: "© 2025 Snake Reflections. Tous droits réservés."
+            },
+            de: {
+                subtitle: "Unterstütze unser Spiel",
+                description: "Hallo! Wir sind die Schöpfer von <strong>Snake Reflections</strong>, einem einzigartigen und aufregenden Spiel. Ihre Unterstützung hilft uns, dieses Projekt weiterzuentwickeln und zu verbessern. Jede Spende ist wichtig und motiviert uns weiterzumachen.",
+                donateTitle: "Wie Spenden",
+                option1Title: "Kolumbien 🇨🇴",
+                option1Desc: "Verwenden Sie Nequi direkt",
+                option2Title: "Andere Länder 🌍",
+                option2Desc: "Überweisen Sie via Nequi durch Ihre Mittel",
+                contactTitle: "Nequi-Nummer für Spenden",
+                copyHint: "Klicken Sie zum Kopieren",
+                gratitude: "Danke für Ihre Unterstützung! 💚",
+                footer: "© 2025 Snake Reflections. Alle Rechte vorbehalten."
+            },
+            ja: {
+                subtitle: "私たちのゲームをサポート",
+                description: "こんにちは！私たちは<strong>Snake Reflections</strong>のクリエイターです。ユニークでエキサイティングなゲームです。あなたのサポートは、このプロジェクトの開発と改善を続けるのに役立ちます。すべての寄付は重要で、私たちを続けるモチベーションになります。",
+                donateTitle: "寄付の方法",
+                option1Title: "コロンビア 🇨🇴",
+                option1Desc: "Nequiを直接使用",
+                option2Title: "他の国 🌍",
+                option2Desc: "Nequi経由であなたの手段で送金",
+                contactTitle: "寄付のためのNequi番号",
+                copyHint: "クリックしてコピー",
+                gratitude: "あなたのサポートに感謝します！ 💚",
+                footer: "© 2025 Snake Reflections. 全著作権所有."
+            },
+            ru: {
+                subtitle: "Поддержите нашу игру",
+                description: "Привет! Мы создатели <strong>Snake Reflections</strong>, уникальной и захватывающей игры. Ваша поддержка помогает нам продолжать развивать и улучшать этот проект. Каждый donation важен и мотивирует нас продолжать.",
+                donateTitle: "Как Пожертвовать",
+                option1Title: "Колумбия 🇨🇴",
+                option1Desc: "Используйте Nequi напрямую",
+                option2Title: "Другие Страны 🌍",
+                option2Desc: "Переведите через Nequi вашими средствами",
+                contactTitle: "Номер Nequi для Пожертвований",
+                copyHint: "Нажмите, чтобы скопировать",
+                gratitude: "Спасибо за вашу поддержку! 💚",
+                footer: "© 2025 Snake Reflections. Все права защищены."
+            },
+            zh: {
+                subtitle: "支持我们的游戏",
+                description: "你好！我们是<strong>Snake Reflections</strong>的创作者，一个独特而令人兴奋的游戏。您的支持帮助我们继续开发和改进这个项目。每个捐款都很重要，并激励我们继续前进。",
+                donateTitle: "如何捐赠",
+                option1Title: "哥伦比亚 🇨🇴",
+                option1Desc: "直接使用Nequi",
+                option2Title: "其他国家 🌍",
+                option2Desc: "通过Nequi使用您的手段转移",
+                contactTitle: "捐赠的Nequi号码",
+                copyHint: "点击复制",
+                gratitude: "感谢您的支持！ 💚",
+                footer: "© 2025 Snake Reflections. 版权所有."
+            },
+            ko: {
+                subtitle: "우리의 게임을 지원하세요",
+                description: "안녕하세요! 우리는 <strong>Snake Reflections</strong>의 창작자입니다. 독특하고 흥미로운 게임입니다. 귀하의 지원은 이 프로젝트를 계속 개발하고 개선하는 데 도움이 됩니다. 모든 기부는 중요하며 우리를 계속 동기 부여합니다.",
+                donateTitle: "기부 방법",
+                option1Title: "콜롬비아 🇨🇴",
+                option1Desc: "Nequi를 직접 사용",
+                option2Title: "다른 국가 🌍",
+                option2Desc: "Nequi를 통해 귀하의 수단으로 이체",
+                contactTitle: "기부용 Nequi 번호",
+                copyHint: "클릭하여 복사",
+                gratitude: "귀하의 지원에 감사합니다! 💚",
+                footer: "© 2025 Snake Reflections. 모든 권리 보유."
+            },
+            ar: {
+                subtitle: "ادعم لعبتنا",
+                description: "مرحبا! نحن مبدعو <strong>Snake Reflections</strong>، لعبة فريدة ومثيرة. دعمك يساعدنا على الاستمرار في تطوير وتحسين هذا المشروع. كل تبرع مهم ويحفزنا على الاستمرار.",
+                donateTitle: "كيفية التبرع",
+                option1Title: "كولومبيا 🇨🇴",
+                option1Desc: "استخدم Nequi مباشرة",
+                option2Title: "دول أخرى 🌍",
+                option2Desc: "حول عبر Nequi بوسائلك",
+                contactTitle: "رقم Nequi للتبرعات",
+                copyHint: "انقر للنسخ",
+                gratitude: "شكرا لدعمك! 💚",
+                footer: "© 2025 Snake Reflections. جميع الحقوق محفوظة."
+            },
+            hi: {
+                subtitle: "हमारी गेम का समर्थन करें",
+                description: "नमस्ते! हम <strong>Snake Reflections</strong> के निर्माता हैं, एक अनोखी और रोमांचक गेम। आपका समर्थन हमें इस परियोजना को विकसित और सुधारना जारी रखने में मदद करता है। हर दान महत्वपूर्ण है और हमें आगे बढ़ने के लिए प्रेरित करता है।",
+                donateTitle: "दान कैसे करें",
+                option1Title: "कोलंबिया 🇨🇴",
+                option1Desc: "Nequi को सीधे उपयोग करें",
+                option1Title: "अन्य देश 🌍",
+                option2Desc: "Nequi के माध्यम से अपने साधनों से स्थानांतरित करें",
+                contactTitle: "दान के लिए Nequi नंबर",
+                copyHint: "कॉपी करने के लिए क्लिक करें",
+                gratitude: "आपके समर्थन के लिए धन्यवाद! 💚",
+                footer: "© 2025 Snake Reflections. सभी अधिकार सुरक्षित."
+            }
+        };
+
+        function changeLanguage() {
+            currentLang = document.getElementById("languageSelector").value;
+            const t = translations[currentLang];
+
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('description').innerHTML = t.description;
+            document.getElementById('donate-title').textContent = t.donateTitle;
+            document.getElementById('option1-title').textContent = t.option1Title;
+            document.getElementById('option1-desc').textContent = t.option1Desc;
+            document.getElementById('option2-title').textContent = t.option2Title;
+            document.getElementById('option2-desc').textContent = t.option2Desc;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('copy-hint').textContent = t.copyHint;
+            document.getElementById('gratitude').textContent = t.gratitude;
+            document.getElementById('footer').textContent = t.footer;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(currentLang === 'es' ? '¡Número copiado al portapapeles!' : 'Number copied to clipboard!');
+            }).catch(() => {
+                alert(currentLang === 'es' ? 'Error al copiar' : 'Error copying');
+            });
+        }
+
+        function goBack() {
+            window.location.href = 'y.html';
+        }
+    </script>
+</body>
+</html>
